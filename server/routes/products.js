@@ -24,6 +24,23 @@ const MOCK_PRODUCTS = [
   { product_id: 'PRD015', product_name: 'Inkjet Multifunction',     brand: 'Samsung', model_number: 'Xpress M2070',   hsn_code: '84433200', gst: 18, unit: 'Nos', warranty: '1 Year',  category: 'Printers' },
 ];
 
+// GET /api/external-products  (alias — same as /mock)
+router.get('/', authenticate, (req, res) => {
+  const { search, brand, category } = req.query;
+  let products = [...MOCK_PRODUCTS];
+  if (search) {
+    const q = search.toLowerCase();
+    products = products.filter(p =>
+      p.product_name.toLowerCase().includes(q) ||
+      p.brand.toLowerCase().includes(q) ||
+      p.model_number.toLowerCase().includes(q)
+    );
+  }
+  if (brand)    products = products.filter(p => p.brand.toLowerCase() === brand.toLowerCase());
+  if (category) products = products.filter(p => p.category?.toLowerCase() === category.toLowerCase());
+  res.json({ success: true, data: products, source: 'mock', total: products.length });
+});
+
 // GET /api/external-products/mock
 router.get('/mock', authenticate, (req, res) => {
   const { search, brand, category } = req.query;

@@ -34,8 +34,18 @@ app.get('/api/health', (req, res) => {
   res.json({ ok: true, database: isDbAvailable() ? 'postgresql' : 'unavailable', timestamp: new Date() });
 });
 
+// ── Root info ──────────────────────────────────────────────────────────────────
+app.get('/', (req, res) => {
+  res.json({
+    name: 'ProcureSync API',
+    version: '1.0.0',
+    status: 'running',
+    docs: '/api/health',
+  });
+});
+
 // ── 404 ────────────────────────────────────────────────────────────────────────
-app.use((req, res) => res.status(404).json({ success: false, message: 'Route not found' }));
+app.use((req, res) => res.status(404).json({ success: false, message: `Route not found: ${req.method} ${req.path}` }));
 
 // ── Error handler ──────────────────────────────────────────────────────────────
 app.use((err, req, res, next) => {

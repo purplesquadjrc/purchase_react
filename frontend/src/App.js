@@ -2,7 +2,9 @@ import React from 'react';
 import '@/App.css';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { ERPProvider } from './context/ERPContext';
+import { AuthProvider } from './context/AuthContext';
 import { Layout } from './components/Layout';
+import { Login } from './pages/Login';
 import { Dashboard } from './pages/Dashboard';
 import { Products } from './pages/Products';
 import { Vendors } from './pages/Vendors';
@@ -16,35 +18,42 @@ import { PurchaseTracker } from './pages/PurchaseTracker';
 import { VendorLedger } from './pages/VendorLedger';
 import { POReports } from './pages/POReports';
 import { POLedger } from './pages/POLedger';
+import { WarehouseModule } from './pages/WarehouseModule';
+import { POHistory } from './pages/POHistory';
 import MasterModule from './pages/MasterModule';
 import { Toaster } from './components/ui/sonner';
 
 function App() {
   return (
-    <ERPProvider>
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Layout />}>
-            <Route index element={<Navigate to="/dashboard" replace />} />
-            <Route path="dashboard" element={<Dashboard />} />
-            <Route path="products" element={<Products />} />
-            <Route path="vendors" element={<Vendors />} />
-            <Route path="vendor-products" element={<VendorProducts />} />
-            <Route path="vendor-mapping" element={<VendorMapping />} />
-            <Route path="purchase-request" element={<PurchaseRequest />} />
-            <Route path="purchase-orders" element={<PurchaseOrders />} />
-            <Route path="grn" element={<GRN />} />
-            <Route path="accounts" element={<Accounts />} />
-            <Route path="purchase-tracker" element={<PurchaseTracker />} />
-            <Route path="vendor-ledger" element={<VendorLedger />} />
-            <Route path="po-ledger" element={<POLedger />} />
-            <Route path="po-reports" element={<POReports />} />
-            <Route path="master-module" element={<MasterModule />} />
-          </Route>
-        </Routes>
-        <Toaster position="top-right" />
-      </BrowserRouter>
-    </ERPProvider>
+    <AuthProvider>
+      <ERPProvider>
+        <BrowserRouter>
+          <Routes>
+            <Route path="/login" element={<Login />} />
+            <Route path="/" element={<Layout />}>
+              <Route index element={<Navigate to="/dashboard" replace />} />
+              <Route path="dashboard" element={<Dashboard />} />
+              <Route path="products" element={<Products />} />
+              <Route path="vendors" element={<Vendors />} />
+              <Route path="vendor-products" element={<VendorProducts />} />
+              <Route path="vendor-mapping" element={<VendorMapping />} />
+              <Route path="purchase-request" element={<PurchaseRequest />} />
+              <Route path="purchase-orders" element={<PurchaseOrders />} />
+              <Route path="grn" element={<GRN />} />
+              <Route path="accounts" element={<Accounts />} />
+              <Route path="purchase-tracker" element={<PurchaseTracker />} />
+              <Route path="warehouse" element={<WarehouseModule />} />
+              <Route path="po-history" element={<POHistory />} />
+              <Route path="vendor-ledger" element={<VendorLedger />} />
+              <Route path="po-ledger" element={<POLedger />} />
+              <Route path="po-reports" element={<POReports />} />
+              <Route path="master-module" element={<MasterModule />} />
+            </Route>
+          </Routes>
+          <Toaster position="top-right" />
+        </BrowserRouter>
+      </ERPProvider>
+    </AuthProvider>
   );
 }
 

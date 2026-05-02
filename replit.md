@@ -1,65 +1,74 @@
-# ERP Purchase Module
+# ProcureSync — ERP Purchase Management System
 
 ## Overview
-An ERP-style Purchase Module for managing end-to-end procurement lifecycle, including products, vendors, purchase requests, purchase orders (POs), goods receipts (GRN), invoices, and payments.
+A full-stack ERP Purchase Management System for end-to-end procurement lifecycle: vendors, purchase requests, purchase orders, goods receipt, invoices, payments, warehouse, ledger, and PO history.
 
 ## Architecture
 - **Frontend**: React 19 + CRACO + Tailwind CSS + Shadcn UI (port 5000)
-- **Backend**: FastAPI + Motor/MongoDB (port 8000, optional)
-- **State**: React Context API with localStorage persistence
+- **Backend**: Node.js + Express + JWT auth (port 3001)
+- **Database**: PostgreSQL (graceful fallback to in-memory / JSON file store when unavailable)
+- **State**: React Context API (ERPContext) with localStorage + backend `/api/erp` persistence
+- **Auth**: JWT via AuthContext; tokens stored in localStorage
 
 ## Project Structure
 ```
-frontend/           # React app (CRACO-based)
+frontend/               # React app (CRACO-based, port 5000)
   src/
-    components/     # Shared UI components (Shadcn)
-    context/        # ERPContext.js - global state with localStorage
-    pages/          # ERP module pages (Dashboard, Products, Vendors, etc.)
-    hooks/          # Custom hooks
-    lib/            # Utility functions
-backend/            # FastAPI Python server
-  server.py         # Main FastAPI app with MongoDB support
-  requirements.txt  # Python dependencies
+    components/         # Shared UI (Shadcn), Layout.js (sidebar, header, nav)
+    context/
+      ERPContext.js     # Global ERP state; syncs with /api/erp
+      AuthContext.js    # JWT login/logout/session; syncs with /api/auth
+    pages/              # All ERP module pages
+    services/
+      api.js            # Axios instance with JWT interceptors (baseURL → port 3001)
+
+server/                 # Node.js/Express backend (port 3001)
+  server.js             # Main Express app
+  config/db.js          # PostgreSQL + in-memory fallback
+  middleware/auth.js    # JWT verify middleware
+  routes/               # auth, erp, vendors, products, vendorBrandMapping,
+                        # purchaseRequests, purchaseOrders, purchaseTracker,
+                        # payments, warehouse, ledger, poHistory
+  database/
+    schema.sql          # 14-table PostgreSQL schema
+    seed.sql            # Demo users and seed data
+  data/
+    erp_data.json       # Persisted ERP blob (auto-created at runtime)
+
+backend/                # Legacy FastAPI server (unused; kept for reference)
 ```
 
 ## Running the App
-- **Frontend workflow**: `cd frontend && npm start` (port 5000, webview)
-- **Backend** (optional): `cd backend && uvicorn server:app --host localhost --port 8000`
+Single workflow starts both services:
+```
+cd server && node server.js & cd frontend && npm start
+```
+- Frontend: http://localhost:5000 (webview)
+- Backend API: http://localhost:3001
+
+## Demo Accounts
+| Role | Username | Password |
+|------|----------|----------|
+| Admin | admin | admin123 |
+| Purchase Manager | purchase | purchase123 |
+| Warehouse Manager | warehouse | warehouse123 |
+| Accounts Manager | accounts | accounts123 |
 
 ## Key Notes
-- Frontend uses localStorage via ERPContext for all ERP data - works without MongoDB
-- Backend MongoDB connection is gracefully optional (falls back if unavailable)
-- CRACO configured to allow all hosts for Replit proxy compatibility
-- npm used instead of yarn due to environment compatibility
-- `emergentintegrations` package removed from requirements.txt (unavailable on pip)
-- ajv upgraded to v8 to fix compatibility with webpack/ajv-keywords
+- `API_PORT=3001` in server/.env prevents conflict with Replit's `PORT=5000`
+- ERPContext calls `/api/erp` (GET/PUT) to load/save the full ERP data blob as JSON
+- No PostgreSQL available in Replit — all routes use in-memory store; ERP blob persists to `server/data/erp_data.json`
+- Frontend proxy (`"proxy": "http://localhost:3001"`) routes `/api/*` calls to Express
+- Layout.js uses `useAuth()` for user display; `useERP()` for permissions and data
+- New nav modules: Warehouse (`/warehouse`) and PO History (`/po-history`) always visible
 
-## Module Capabilities (current)
-- **Vendor Product Mapping**: per-vendor item name/SKU, HSN, GST%, unit, warranty, payment terms,
-  credit days, last purchase rate, validity window, preferred-vendor flag, status (Active/Inactive).
-- **Purchase Request**:
-  - Vendor dropdown auto-sorts: Preferred → cheapest → shortest lead time; inactive items hidden.
-  - Auto-fill HSN/GST/Unit/Make/Warranty/SKU from mapping overrides (fallback to product).
-  - Payment terms support Slots / Credit / Hybrid via shared `PaymentTermsConfig` component.
-  - Item-level lifecycle: `requested_qty`, `po_generated_qty`, `pending_qty`, `item_status`.
-  - Detail view exposes per-item checkbox + Current PO Qty + Generate Partial PO action,
-    grouping selections by Vendor + Vendor Location + Billing + Shipping.
-  - PR-level status auto-derived: Open → Partially PO Generated → Completed → Cancelled.
-- **Purchase Order**:
-  - JeroByte-style PDF layout (PODetailView): supplier/bill-to/ship-to, items w/ Disc + GST + Per,
-    HSN tax breakup with intra/inter-state IGST detection, payment-schedule narration.
-  - PO list + Reports show Source PR# and a Payment Terms summary chip.
-- **Send PO Dialog**: pre-fills payment schedule from the PO's `paymentTerms`
-  (slots / credit / hybrid) and surfaces a single human-readable summary line.
-
-## Shared Helpers (ERPContext)
-- `paymentTermsSummary(pt)` — single-line description for any payment-terms object.
-- `computeDueDate(poDate, days)` — adds N days to PO date.
-- `cancelPRItem(prId, itemId)` — line-level cancellation; refreshes PR status.
-- `addPartialPOFromPRItems(prId, selections, paymentTerms)` — creates one PO per
-  Vendor + VendorLocation + Billing + Shipping group; updates per-item generated/pending qty.
+## RBAC Permissions
+- **admin**: all permissions (`*`)
+- **purchase_manager**: dashboard, PR, PO, reports, products, vendors
+- **warehouse_manager**: view PO, create/edit GRN, products, vendors
+- **accounts_manager**: view PO, invoice, payment, reports, products, vendors
 
 ## Deployment
-- Type: Static site
+- Type: Static + backend (currently configured as static for frontend-only deploy)
 - Build: `cd frontend && npm install --legacy-peer-deps && npm run build`
 - Public Dir: `frontend/build`

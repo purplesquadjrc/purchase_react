@@ -1,0 +1,910 @@
+{
+  "companyLocations": [
+    {
+      "id": "LOC001",
+      "name": "JR TechLabs Pvt.Ltd - HQ",
+      "address": "G4, Royal Towers, A-20, 1st Cross West Thillainagar",
+      "city": "Trichy",
+      "state": "Tamil Nadu",
+      "stateCode": "33",
+      "pincode": "620018",
+      "gstin": "33AACCJ5647F1ZP",
+      "cin": "U51900TN2011PTC079922",
+      "msmeNo": "UDYAM-TN-27-0008900",
+      "pan": "AACCJ5647F",
+      "email": "purchaseorder@jrtechlabs.com",
+      "isActive": true
+    },
+    {
+      "id": "LOC002",
+      "name": "Delhi Branch",
+      "address": "456 Corporate Tower, Connaught Place",
+      "city": "New Delhi",
+      "state": "Delhi",
+      "stateCode": "07",
+      "pincode": "110001",
+      "gstin": "07AABCU9603R1ZD",
+      "cin": "U51900TN2011PTC079922",
+      "msmeNo": "",
+      "pan": "AACCJ5647F",
+      "email": "delhi@jrtechlabs.com",
+      "isActive": true
+    },
+    {
+      "id": "LOC003",
+      "name": "Bangalore Warehouse",
+      "address": "789 Tech Hub, Electronic City",
+      "city": "Bangalore",
+      "state": "Karnataka",
+      "stateCode": "29",
+      "pincode": "560100",
+      "gstin": "29AABCU9603R1ZK",
+      "cin": "U51900TN2011PTC079922",
+      "msmeNo": "",
+      "pan": "AACCJ5647F",
+      "email": "bangalore@jrtechlabs.com",
+      "isActive": true
+    }
+  ],
+  "products": [
+    {
+      "id": "PROD001",
+      "name": "Dell Laptop",
+      "code": "DELL-LAP-001",
+      "modelNumber": "LATITUDE-5420",
+      "brand": "Dell",
+      "category": "Electronics",
+      "subCategory": "Laptops",
+      "itemType": "Finished Goods",
+      "unit": "Piece",
+      "hsnCode": "84713000",
+      "gstPercentage": 18,
+      "description": "Dell Latitude 5420 Business Laptop"
+    },
+    {
+      "id": "PROD002",
+      "name": "HP Monitor",
+      "code": "HP-MON-001",
+      "modelNumber": "E24-G4",
+      "brand": "HP",
+      "category": "Electronics",
+      "subCategory": "Monitors",
+      "itemType": "Finished Goods",
+      "unit": "Piece",
+      "hsnCode": "85285200",
+      "gstPercentage": 18,
+      "description": "HP E24 G4 24-inch Monitor"
+    },
+    {
+      "id": "PROD003",
+      "name": "Logitech Mouse",
+      "code": "LOG-MOU-001",
+      "modelNumber": "MX-MASTER-3S",
+      "brand": "Logitech",
+      "category": "Electronics",
+      "subCategory": "Peripherals",
+      "itemType": "Finished Goods",
+      "unit": "Piece",
+      "hsnCode": "84716060",
+      "gstPercentage": 18,
+      "description": "Logitech MX Master 3S Wireless Mouse"
+    },
+    {
+      "id": "PROD004",
+      "name": "Office Chair",
+      "code": "FUR-CHR-001",
+      "modelNumber": "ERGOPRO-X1",
+      "brand": "Featherlite",
+      "category": "Furniture",
+      "subCategory": "Chairs",
+      "itemType": "Finished Goods",
+      "unit": "Piece",
+      "hsnCode": "94013000",
+      "gstPercentage": 12,
+      "description": "Ergonomic Office Chair with Lumbar Support"
+    }
+  ],
+  "vendors": [
+    {
+      "id": "VEND001",
+      "name": "Tech Solutions Pvt Ltd",
+      "contactPerson": "Rajesh Kumar",
+      "mobile": "+91-9876543210",
+      "email": "rajesh@techsolutions.com",
+      "gstNumber": "27AABCT1332L1Z1",
+      "paymentTerms": "Net 30",
+      "creditLimit": 500000,
+      "locations": [
+        {
+          "id": "VL001",
+          "address": "15 Tech Park, Powai",
+          "city": "Mumbai",
+          "state": "Maharashtra",
+          "pincode": "400076"
+        }
+      ],
+      "isActive": true
+    },
+    {
+      "id": "VEND002",
+      "name": "Global Peripherals Inc",
+      "contactPerson": "Priya Sharma",
+      "mobile": "+91-9876543211",
+      "email": "priya@globalperipherals.com",
+      "gstNumber": "07AABCG1234M1Z5",
+      "paymentTerms": "Net 45",
+      "creditLimit": 750000,
+      "locations": [
+        {
+          "id": "VL002",
+          "address": "22 Industrial Area, Okhla",
+          "city": "New Delhi",
+          "state": "Delhi",
+          "pincode": "110020"
+        }
+      ],
+      "isActive": true
+    },
+    {
+      "id": "VEND003",
+      "name": "Furniture World",
+      "contactPerson": "Amit Patel",
+      "mobile": "+91-9876543212",
+      "email": "amit@furnitureworld.com",
+      "gstNumber": "29AABCF5678N1Z8",
+      "paymentTerms": "Net 60",
+      "creditLimit": 300000,
+      "locations": [
+        {
+          "id": "VL003",
+          "address": "88 Furniture Lane, Peenya",
+          "city": "Bangalore",
+          "state": "Karnataka",
+          "pincode": "560058"
+        }
+      ],
+      "isActive": true
+    }
+  ],
+  "vendorProductMappings": [
+    {
+      "id": "VPM001",
+      "vendorId": "VEND001",
+      "productId": "PROD001",
+      "modelNumber": "LATITUDE-5420",
+      "vendorPrice": 65000,
+      "leadTimeDays": 7,
+      "minimumOrderQty": 5
+    },
+    {
+      "id": "VPM002",
+      "vendorId": "VEND001",
+      "productId": "PROD002",
+      "modelNumber": "E24-G4",
+      "vendorPrice": 18000,
+      "leadTimeDays": 5,
+      "minimumOrderQty": 10
+    },
+    {
+      "id": "VPM003",
+      "vendorId": "VEND002",
+      "productId": "PROD003",
+      "modelNumber": "MX-MASTER-3S",
+      "vendorPrice": 8500,
+      "leadTimeDays": 3,
+      "minimumOrderQty": 20
+    },
+    {
+      "id": "VPM004",
+      "vendorId": "VEND002",
+      "productId": "PROD002",
+      "modelNumber": "E24-G4",
+      "vendorPrice": 17500,
+      "leadTimeDays": 4,
+      "minimumOrderQty": 15
+    },
+    {
+      "id": "VPM005",
+      "vendorId": "VEND003",
+      "productId": "PROD004",
+      "modelNumber": "ERGOPRO-X1",
+      "vendorPrice": 12000,
+      "leadTimeDays": 10,
+      "minimumOrderQty": 5
+    }
+  ],
+  "vendorBrandMappings": [
+    {
+      "id": "VBM001",
+      "vendorId": "VEND001",
+      "brand": "Dell",
+      "productId": "PROD001",
+      "quantity": 5,
+      "rate": 65000,
+      "vendorPrice": 65000,
+      "discount": 0,
+      "amount": 325000,
+      "gstPercentage": 18,
+      "minimumOrderQty": 5,
+      "modelNumber": "LATITUDE-5420",
+      "make": "Dell",
+      "hsnCode": "84713000",
+      "unit": "Piece",
+      "preferredVendor": false,
+      "status": "Active",
+      "paymentTerms": "Credit",
+      "creditDays": "30"
+    },
+    {
+      "id": "VBM002",
+      "vendorId": "VEND001",
+      "brand": "HP",
+      "productId": "PROD002",
+      "quantity": 10,
+      "rate": 18000,
+      "vendorPrice": 18000,
+      "discount": 0,
+      "amount": 180000,
+      "gstPercentage": 18,
+      "minimumOrderQty": 10,
+      "modelNumber": "E24-G4",
+      "make": "HP",
+      "hsnCode": "85285200",
+      "unit": "Piece",
+      "preferredVendor": false,
+      "status": "Active",
+      "paymentTerms": "Credit",
+      "creditDays": "30"
+    },
+    {
+      "id": "VBM003",
+      "vendorId": "VEND002",
+      "brand": "HP",
+      "productId": "PROD002",
+      "quantity": 15,
+      "rate": 17500,
+      "vendorPrice": 17500,
+      "discount": 0,
+      "amount": 262500,
+      "gstPercentage": 18,
+      "minimumOrderQty": 15,
+      "modelNumber": "E24-G4",
+      "make": "HP",
+      "hsnCode": "85285200",
+      "unit": "Piece",
+      "preferredVendor": false,
+      "status": "Active",
+      "paymentTerms": "Credit",
+      "creditDays": "45"
+    },
+    {
+      "id": "VBM004",
+      "vendorId": "VEND002",
+      "brand": "Logitech",
+      "productId": "PROD003",
+      "quantity": 20,
+      "rate": 8500,
+      "vendorPrice": 8500,
+      "discount": 0,
+      "amount": 170000,
+      "gstPercentage": 18,
+      "minimumOrderQty": 20,
+      "modelNumber": "MX-MASTER-3S",
+      "make": "Logitech",
+      "hsnCode": "84716060",
+      "unit": "Piece",
+      "preferredVendor": false,
+      "status": "Active",
+      "paymentTerms": "Credit",
+      "creditDays": "45"
+    },
+    {
+      "id": "VBM005",
+      "vendorId": "VEND003",
+      "brand": "Featherlite",
+      "productId": "PROD004",
+      "quantity": 5,
+      "rate": 12000,
+      "vendorPrice": 12000,
+      "discount": 0,
+      "amount": 60000,
+      "gstPercentage": 12,
+      "minimumOrderQty": 5,
+      "modelNumber": "ERGOPRO-X1",
+      "make": "Featherlite",
+      "hsnCode": "94013000",
+      "unit": "Piece",
+      "preferredVendor": false,
+      "status": "Active",
+      "paymentTerms": "Credit",
+      "creditDays": "60"
+    }
+  ],
+  "purchaseOrders": [],
+  "purchaseRequests": [],
+  "grns": [],
+  "invoices": [],
+  "payments": [],
+  "trackerEntries": {},
+  "users": [
+    {
+      "id": "user_admin",
+      "username": "admin",
+      "password": "admin123",
+      "role": "admin",
+      "name": "Administrator"
+    },
+    {
+      "id": "user_purchase",
+      "username": "purchase",
+      "password": "purchase123",
+      "role": "purchase_manager",
+      "name": "Purchase Manager"
+    },
+    {
+      "id": "user_warehouse",
+      "username": "warehouse",
+      "password": "warehouse123",
+      "role": "warehouse_manager",
+      "name": "Warehouse Manager"
+    },
+    {
+      "id": "user_accounts",
+      "username": "accounts",
+      "password": "accounts123",
+      "role": "accounts_manager",
+      "name": "Accounts Manager"
+    }
+  ],
+  "roles": [
+    {
+      "id": "admin",
+      "name": "Admin",
+      "description": "Full system access"
+    },
+    {
+      "id": "purchase_manager",
+      "name": "Purchase Manager",
+      "description": "Purchase Request and Order management"
+    },
+    {
+      "id": "warehouse_manager",
+      "name": "Warehouse Manager",
+      "description": "Goods Receipt Note management"
+    },
+    {
+      "id": "accounts_manager",
+      "name": "Accounts Manager",
+      "description": "Invoice and payment management"
+    }
+  ],
+  "permissions": {
+    "admin": [
+      "*"
+    ],
+    "purchase_manager": [
+      "view_dashboard",
+      "view_pr",
+      "create_pr",
+      "edit_pr",
+      "approve_pr",
+      "view_purchase_orders",
+      "create_po",
+      "edit_po",
+      "send_po",
+      "view_reports",
+      "view_products",
+      "view_vendors"
+    ],
+    "warehouse_manager": [
+      "view_po",
+      "create_grn",
+      "edit_grn",
+      "view_products",
+      "view_vendors"
+    ],
+    "accounts_manager": [
+      "view_po",
+      "create_invoice",
+      "edit_invoice",
+      "create_payment",
+      "edit_payment",
+      "view_reports",
+      "view_products",
+      "view_vendors"
+    ]
+  },
+  "fieldConfigs": {
+    "products": {
+      "admin": {
+        "name": {
+          "visible": true,
+          "editable": true,
+          "required": true
+        },
+        "code": {
+          "visible": true,
+          "editable": true,
+          "required": true
+        },
+        "modelNumber": {
+          "visible": true,
+          "editable": true,
+          "required": false
+        },
+        "brand": {
+          "visible": true,
+          "editable": true,
+          "required": false
+        },
+        "category": {
+          "visible": true,
+          "editable": true,
+          "required": false
+        },
+        "subCategory": {
+          "visible": true,
+          "editable": true,
+          "required": false
+        },
+        "itemType": {
+          "visible": true,
+          "editable": true,
+          "required": false
+        },
+        "unit": {
+          "visible": true,
+          "editable": true,
+          "required": true
+        },
+        "hsnCode": {
+          "visible": true,
+          "editable": true,
+          "required": true
+        },
+        "gstPercentage": {
+          "visible": true,
+          "editable": true,
+          "required": true
+        },
+        "description": {
+          "visible": true,
+          "editable": true,
+          "required": false
+        }
+      },
+      "purchase_manager": {
+        "name": {
+          "visible": true,
+          "editable": false,
+          "required": true
+        },
+        "code": {
+          "visible": true,
+          "editable": false,
+          "required": true
+        },
+        "modelNumber": {
+          "visible": true,
+          "editable": false,
+          "required": false
+        },
+        "brand": {
+          "visible": true,
+          "editable": false,
+          "required": false
+        },
+        "category": {
+          "visible": true,
+          "editable": false,
+          "required": false
+        },
+        "subCategory": {
+          "visible": true,
+          "editable": false,
+          "required": false
+        },
+        "itemType": {
+          "visible": true,
+          "editable": false,
+          "required": false
+        },
+        "unit": {
+          "visible": true,
+          "editable": false,
+          "required": true
+        },
+        "hsnCode": {
+          "visible": true,
+          "editable": false,
+          "required": true
+        },
+        "gstPercentage": {
+          "visible": true,
+          "editable": false,
+          "required": true
+        },
+        "description": {
+          "visible": true,
+          "editable": false,
+          "required": false
+        }
+      },
+      "warehouse_manager": {
+        "name": {
+          "visible": true,
+          "editable": false,
+          "required": true
+        },
+        "code": {
+          "visible": true,
+          "editable": false,
+          "required": true
+        },
+        "modelNumber": {
+          "visible": true,
+          "editable": false,
+          "required": false
+        },
+        "brand": {
+          "visible": true,
+          "editable": false,
+          "required": false
+        },
+        "category": {
+          "visible": true,
+          "editable": false,
+          "required": false
+        },
+        "subCategory": {
+          "visible": true,
+          "editable": false,
+          "required": false
+        },
+        "itemType": {
+          "visible": true,
+          "editable": false,
+          "required": false
+        },
+        "unit": {
+          "visible": true,
+          "editable": false,
+          "required": true
+        },
+        "hsnCode": {
+          "visible": true,
+          "editable": false,
+          "required": true
+        },
+        "gstPercentage": {
+          "visible": true,
+          "editable": false,
+          "required": true
+        },
+        "description": {
+          "visible": true,
+          "editable": false,
+          "required": false
+        }
+      },
+      "accounts_manager": {
+        "name": {
+          "visible": true,
+          "editable": false,
+          "required": true
+        },
+        "code": {
+          "visible": true,
+          "editable": false,
+          "required": true
+        },
+        "modelNumber": {
+          "visible": true,
+          "editable": false,
+          "required": false
+        },
+        "brand": {
+          "visible": true,
+          "editable": false,
+          "required": false
+        },
+        "category": {
+          "visible": true,
+          "editable": false,
+          "required": false
+        },
+        "subCategory": {
+          "visible": true,
+          "editable": false,
+          "required": false
+        },
+        "itemType": {
+          "visible": true,
+          "editable": false,
+          "required": false
+        },
+        "unit": {
+          "visible": true,
+          "editable": false,
+          "required": true
+        },
+        "hsnCode": {
+          "visible": true,
+          "editable": false,
+          "required": true
+        },
+        "gstPercentage": {
+          "visible": true,
+          "editable": false,
+          "required": true
+        },
+        "description": {
+          "visible": true,
+          "editable": false,
+          "required": false
+        }
+      }
+    },
+    "vendors": {
+      "admin": {
+        "name": {
+          "visible": true,
+          "editable": true,
+          "required": true
+        },
+        "contactPerson": {
+          "visible": true,
+          "editable": true,
+          "required": true
+        },
+        "mobile": {
+          "visible": true,
+          "editable": true,
+          "required": true
+        },
+        "email": {
+          "visible": true,
+          "editable": true,
+          "required": true
+        },
+        "gstNumber": {
+          "visible": true,
+          "editable": true,
+          "required": true
+        },
+        "paymentTerms": {
+          "visible": true,
+          "editable": true,
+          "required": false
+        },
+        "creditLimit": {
+          "visible": true,
+          "editable": true,
+          "required": false
+        }
+      },
+      "purchase_manager": {
+        "name": {
+          "visible": true,
+          "editable": false,
+          "required": true
+        },
+        "contactPerson": {
+          "visible": true,
+          "editable": false,
+          "required": true
+        },
+        "mobile": {
+          "visible": true,
+          "editable": false,
+          "required": true
+        },
+        "email": {
+          "visible": true,
+          "editable": false,
+          "required": true
+        },
+        "gstNumber": {
+          "visible": true,
+          "editable": false,
+          "required": true
+        },
+        "paymentTerms": {
+          "visible": true,
+          "editable": true,
+          "required": false
+        },
+        "creditLimit": {
+          "visible": true,
+          "editable": false,
+          "required": false
+        }
+      },
+      "warehouse_manager": {
+        "name": {
+          "visible": true,
+          "editable": false,
+          "required": true
+        },
+        "contactPerson": {
+          "visible": true,
+          "editable": false,
+          "required": true
+        },
+        "mobile": {
+          "visible": true,
+          "editable": false,
+          "required": true
+        },
+        "email": {
+          "visible": true,
+          "editable": false,
+          "required": true
+        },
+        "gstNumber": {
+          "visible": true,
+          "editable": false,
+          "required": true
+        },
+        "paymentTerms": {
+          "visible": true,
+          "editable": false,
+          "required": false
+        },
+        "creditLimit": {
+          "visible": true,
+          "editable": false,
+          "required": false
+        }
+      },
+      "accounts_manager": {
+        "name": {
+          "visible": true,
+          "editable": false,
+          "required": true
+        },
+        "contactPerson": {
+          "visible": true,
+          "editable": false,
+          "required": true
+        },
+        "mobile": {
+          "visible": true,
+          "editable": false,
+          "required": true
+        },
+        "email": {
+          "visible": true,
+          "editable": false,
+          "required": true
+        },
+        "gstNumber": {
+          "visible": true,
+          "editable": false,
+          "required": true
+        },
+        "paymentTerms": {
+          "visible": true,
+          "editable": true,
+          "required": false
+        },
+        "creditLimit": {
+          "visible": true,
+          "editable": true,
+          "required": false
+        }
+      }
+    },
+    "purchaseOrders": {
+      "admin": {
+        "vendorId": {
+          "visible": true,
+          "editable": true,
+          "required": true
+        },
+        "poNumber": {
+          "visible": true,
+          "editable": false,
+          "required": false
+        },
+        "poDate": {
+          "visible": true,
+          "editable": true,
+          "required": true
+        },
+        "status": {
+          "visible": true,
+          "editable": true,
+          "required": true
+        },
+        "paymentTerms": {
+          "visible": true,
+          "editable": true,
+          "required": false
+        }
+      },
+      "purchase_manager": {
+        "vendorId": {
+          "visible": true,
+          "editable": true,
+          "required": true
+        },
+        "poNumber": {
+          "visible": true,
+          "editable": false,
+          "required": false
+        },
+        "poDate": {
+          "visible": true,
+          "editable": true,
+          "required": true
+        },
+        "status": {
+          "visible": true,
+          "editable": true,
+          "required": true
+        },
+        "paymentTerms": {
+          "visible": true,
+          "editable": true,
+          "required": false
+        }
+      },
+      "warehouse_manager": {
+        "vendorId": {
+          "visible": true,
+          "editable": false,
+          "required": true
+        },
+        "poNumber": {
+          "visible": true,
+          "editable": false,
+          "required": false
+        },
+        "poDate": {
+          "visible": true,
+          "editable": false,
+          "required": true
+        },
+        "status": {
+          "visible": true,
+          "editable": false,
+          "required": true
+        },
+        "paymentTerms": {
+          "visible": true,
+          "editable": false,
+          "required": false
+        }
+      },
+      "accounts_manager": {
+        "vendorId": {
+          "visible": true,
+          "editable": false,
+          "required": true
+        },
+        "poNumber": {
+          "visible": true,
+          "editable": false,
+          "required": false
+        },
+        "poDate": {
+          "visible": true,
+          "editable": false,
+          "required": true
+        },
+        "status": {
+          "visible": true,
+          "editable": false,
+          "required": true
+        },
+        "paymentTerms": {
+          "visible": true,
+          "editable": false,
+          "required": false
+        }
+      }
+    }
+  },
+  "currentUser": null
+}

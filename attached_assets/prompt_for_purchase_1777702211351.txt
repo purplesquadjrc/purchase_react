@@ -1,0 +1,277 @@
+I have imported this GitHub repository:
+https://github.com/gayathri4704/purchasemodule3.0.git
+
+This project currently has mostly frontend design. Convert and continue this into a complete professional full-stack Purchase Management System.
+
+Important:
+Do not create Master Module now.
+Do not create Product Master now.
+Product module already exists in JRC Software.
+For now, use product data only as external API reference.
+Official JRC Product API is not yet provided.
+So create a temporary mock product service/API only for development.
+Later, the mock product service should be easily replaceable with the real JRC Product API.
+
+Do not create permanent Product CRUD.
+Do not duplicate product master permanently in PostgreSQL.
+
+Use this stack:
+
+Frontend:
+- React.js with Vite
+- Tailwind CSS
+- React Router DOM
+- Axios
+- Professional SaaS dashboard UI
+
+Backend:
+- Node.js
+- Express.js
+- REST API
+- MVC folder structure
+- JWT authentication
+- Role-based access control
+
+Database:
+- PostgreSQL localhost
+- Use pg package
+- Create proper schema and seed data
+
+Main requirement:
+Do not remove the existing frontend design.
+Improve the current frontend and connect it with backend APIs.
+Keep the UI professional and company-level.
+
+Project modules to build:
+
+1. Login and Authentication
+- Admin, Purchase Manager, Warehouse Manager, Accounts Manager
+- JWT login
+- Protected routes
+- Role-based access
+
+2. Dashboard
+Show:
+- Total purchase requests
+- Total purchase orders
+- Pending vendor acknowledgement
+- Warehouse pending status
+- Accounts pending payment
+- Recent PO status
+
+3. External Product Reference
+Important:
+- Product data comes from existing JRC Software Product Module API.
+- Since the real API is not available now, create only mock product service.
+- Mock fields:
+  - product_id
+  - product_name
+  - brand
+  - model_number
+  - hsn_code
+  - gst
+  - unit
+  - warranty
+- Product should be selectable in Purchase Request and Purchase Order.
+- No add/edit/delete product page.
+- No product master CRUD.
+
+4. Vendor Management
+Create vendor module for purchase process.
+Fields:
+- vendor_id
+- vendor_name
+- contact_person
+- phone
+- email
+- address
+- gst_number
+
+5. Vendor Brand Mapping
+Very important:
+- Map vendor with brand
+- Based on selected product brand, show related vendors
+Fields:
+- mapping_id
+- vendor_id
+- brand_name
+- availability
+- lead_time
+- moq
+- vendor_price
+
+6. Purchase Request
+- Create purchase request
+- Select products from mock external product service
+- Add multiple products
+- Quantity
+- Required date
+- Notes
+- No payment schedule in this page
+
+7. Purchase Order
+Generate PO from purchase request.
+PO must include:
+- Billing address
+- Shipping address
+- Payment terms in header
+- Vendor details
+- Product items
+- GST calculation
+- Total amount
+- Checkboxes for sending PO to:
+  - Vendor
+  - Warehouse
+  - Accounts
+
+8. Purchase Tracker
+This is the main module.
+Create a tracker table with 3 main status columns:
+- Vendor Status
+- Warehouse Status
+- Accounts Status
+
+Each status should have buttons:
+- Pending
+- Partial
+- Complete
+
+When clicking each status button, show details in modal.
+
+Vendor status details:
+- Vendor acknowledgement
+- PO sent date
+- Expected delivery date
+- Pending / Partial / Complete
+
+Warehouse status details:
+- Goods received
+- Partial received quantity
+- Pending quantity
+- Inward date
+- Pending / Partial / Complete
+
+Accounts status details:
+- Payment schedule
+- Payment status
+- Paid date
+- Balance amount
+- Pending / Partial / Complete
+
+9. Payment Schedule
+Important:
+- Payment schedule must be only in Purchase Tracker.
+- It should not be in Purchase Request.
+Support:
+- Advance payment
+- Slot 1
+- Slot 2
+- Full payment
+- Paid / Pending status
+- Payment date
+- Balance amount calculation
+
+10. Warehouse Module
+- Goods inward entry
+- Update received quantity
+- Auto update warehouse status
+- Link warehouse inward with PO
+
+11. Accounts Module
+- View PO payment schedule
+- Update payment status
+- Add payment transaction
+- Auto update accounts status
+
+12. Ledger System
+Create:
+- PO Ledger
+- Vendor Ledger
+
+Ledger should track:
+- PO amount
+- Payment amount
+- Balance amount
+- Transaction date
+- Status history
+
+13. PO History
+Track:
+- PO created
+- PO sent to vendor
+- Vendor acknowledged
+- Warehouse updated
+- Payment updated
+- Ledger updated
+
+Database tables required:
+- users
+- vendors
+- vendor_brand_mapping
+- purchase_request
+- purchase_request_items
+- purchase_order
+- purchase_order_items
+- vendor_acknowledgement
+- warehouse_inward
+- payment_schedule
+- payment_transaction
+- po_ledger
+- vendor_ledger
+- po_history
+
+Do not create:
+- master_module
+- products table
+- product CRUD table
+- admin access control module
+
+Backend API requirements:
+Create REST APIs:
+- /api/auth
+- /api/external-products/mock
+- /api/vendors
+- /api/vendor-brand-mapping
+- /api/purchase-requests
+- /api/purchase-orders
+- /api/purchase-tracker
+- /api/payments
+- /api/warehouse
+- /api/ledger
+- /api/po-history
+
+Folder structure:
+client/
+server/
+server/config
+server/routes
+server/controllers
+server/services
+server/models
+server/middleware
+server/database
+
+Important technical requirements:
+- Fix Replit preview issue
+- Frontend should run correctly in Replit preview
+- Backend should run on port 5000
+- Configure CORS properly
+- Use .env file
+- Add database.sql file
+- Add seed.sql file
+- Add README.md with setup instructions
+- Use clean error handling
+- Use async/await
+- Keep code scalable and maintainable
+
+Final output:
+- Working login page
+- Working dashboard
+- Purchase Request connected with mock product API
+- PO generation connected with vendor brand mapping
+- Purchase Tracker with Vendor, Warehouse, Accounts status buttons
+- Payment schedule only inside tracker
+- Warehouse and Accounts update flow
+- PO ledger and Vendor ledger
+- PostgreSQL schema ready for localhost
+- Professional clean code

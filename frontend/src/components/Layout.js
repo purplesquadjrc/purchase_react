@@ -1,11 +1,13 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Navigate, Outlet, Link, useLocation, useNavigate } from 'react-router-dom';
 import { useERP } from '../context/ERPContext';
+import { useAuth } from '../context/AuthContext';
 import {
   ChartBar, Package, UsersThree, LinkSimple, ShoppingCart,
   FileText, ClipboardText, Bell, Wallet, ChartLine,
   CaretRight, Cube, GitBranch, BookOpen, Gear,
-  WarningCircle, CheckCircle, Clock, ArrowRight, Receipt, Truck
+  WarningCircle, CheckCircle, Clock, ArrowRight, Receipt, Truck,
+  ClockCounterClockwise
 } from '@phosphor-icons/react';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
@@ -46,6 +48,24 @@ const getModules = (hasPermission) => {
       ]
     });
   }
+
+  baseModules.push({
+    key: 'warehouse',
+    label: 'Warehouse',
+    icon: Truck,
+    pages: [
+      { path: '/warehouse', label: 'Goods Inward', icon: Truck }
+    ]
+  });
+
+  baseModules.push({
+    key: 'po-history',
+    label: 'PO History',
+    icon: ClockCounterClockwise,
+    pages: [
+      { path: '/po-history', label: 'PO History', icon: ClockCounterClockwise }
+    ]
+  });
 
   if (canAny(['view_vendors'])) {
     const vendorPages = [
@@ -152,11 +172,10 @@ const getPaymentSchedule = (po, accounts = {}) => {
 };
 
 export const Layout = () => {
-  const { data, login, logout, hasPermission } = useERP();
+  const { data, hasPermission } = useERP();
+  const { user: authUser, isAuthenticated, logout: authLogout, roleLabel } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
-  const [loginForm, setLoginForm] = useState({ username: '', password: '' });
-  const [loginError, setLoginError] = useState('');
   const [alertsOpen, setAlertsOpen] = useState(false);
   const alertsRef = useRef(null);
 
@@ -307,67 +326,14 @@ export const Layout = () => {
     navigate(route);
   };
 
-  const handleLogin = (e) => {
-    e.preventDefault();
-    const user = login(loginForm.username, loginForm.password);
-    if (user) {
-      setLoginError('');
-      setLoginForm({ username: '', password: '' });
-    } else {
-      setLoginError('Invalid username or password');
-    }
-  };
-
   const handleLogout = () => {
-    logout();
+    authLogout();
+    navigate('/login', { replace: true });
   };
 
-  // Show login form if not authenticated
-  if (!data.currentUser) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50">
-        <Card className="w-full max-w-md">
-          <CardHeader>
-            <CardTitle className="text-center">ProcureSync Login</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <form onSubmit={handleLogin} className="space-y-4">
-              <div>
-                <Label htmlFor="username">Username</Label>
-                <Input
-                  id="username"
-                  type="text"
-                  value={loginForm.username}
-                  onChange={(e) => setLoginForm({ ...loginForm, username: e.target.value })}
-                  required
-                />
-              </div>
-              <div>
-                <Label htmlFor="password">Password</Label>
-                <Input
-                  id="password"
-                  type="password"
-                  value={loginForm.password}
-                  onChange={(e) => setLoginForm({ ...loginForm, password: e.target.value })}
-                  required
-                />
-              </div>
-              {loginError && (
-                <p className="text-red-500 text-sm">{loginError}</p>
-              )}
-              <Button type="submit" className="w-full">Login</Button>
-            </form>
-            <div className="mt-4 text-sm text-gray-600">
-              <p>Demo accounts:</p>
-              <p>admin / admin123 (Admin)</p>
-              <p>purchase / purchase123 (Purchase Manager)</p>
-              <p>warehouse / warehouse123 (Warehouse Manager)</p>
-              <p>accounts / accounts123 (Accounts Manager)</p>
-            </div>
-          </CardContent>
-        </Card>
-      </div>
-    );
+  // Redirect to login if not authenticated
+  if (!isAuthenticated) {
+    return <Navigate to="/login" replace />;
   }
 
   if (!hasModules) {
@@ -386,8 +352,8 @@ export const Layout = () => {
             </p>
             <div className="flex items-center justify-between rounded-lg px-3 py-2" style={{ background: '#F8FAFC', border: '1px solid var(--erp-border)' }}>
               <div>
-                <p className="text-sm font-semibold" style={{ color: 'var(--erp-text)' }}>{data.currentUser.name}</p>
-                <p className="text-xs" style={{ color: '#7C8FA3' }}>{data.currentUser.roleData?.name || data.currentUser.role}</p>
+                <p className="text-sm font-semibold" style={{ color: 'var(--erp-text)' }}>{authUser?.full_name || authUser?.username}</p>
+                <p className="text-xs" style={{ color: '#7C8FA3' }}>{roleLabel}</p>
               </div>
               <Button variant="outline" size="sm" onClick={handleLogout}>Logout</Button>
             </div>
@@ -462,8 +428,8 @@ export const Layout = () => {
               style={{ border: '1.5px solid rgba(255,255,255,0.15)' }}
             />
             <div className="overflow-hidden">
-              <p className="text-sm font-semibold text-white truncate">{data.currentUser.name}</p>
-              <p className="text-xs truncate" style={{ color: '#8EA3B8' }}>{data.currentUser.roleData?.name || data.currentUser.role}</p>
+              <p className="text-sm font-semibold text-white truncate">{authUser?.full_name || authUser?.username}</p>
+              <p className="text-xs truncate" style={{ color: '#8EA3B8' }}>{roleLabel}</p>
             </div>
           </div>
           <Button
@@ -587,8 +553,8 @@ export const Layout = () => {
                 style={{ border: '2px solid var(--erp-border)' }}
               />
               <div className="hidden sm:block">
-                <p className="text-xs font-semibold" style={{ color: 'var(--erp-text)' }}>{data.currentUser.name}</p>
-                <p className="text-xs" style={{ color: '#7C8FA3' }}>{data.currentUser.roleData?.name || data.currentUser.role}</p>
+                <p className="text-xs font-semibold" style={{ color: 'var(--erp-text)' }}>{authUser?.full_name || authUser?.username}</p>
+                <p className="text-xs" style={{ color: '#7C8FA3' }}>{roleLabel}</p>
               </div>
             </div>
           </div>

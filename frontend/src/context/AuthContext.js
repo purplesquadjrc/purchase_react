@@ -1,5 +1,4 @@
-import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
-import { authAPI } from '../services/api';
+import React, { createContext, useContext, useState, useCallback } from 'react';
 
 const AuthContext = createContext();
 
@@ -16,52 +15,46 @@ const ROLE_LABELS = {
   accounts_manager: 'Accounts Manager',
 };
 
+const DEFAULT_USER = {
+  id: 1,
+  username: 'admin',
+  full_name: 'System Administrator',
+  email: 'admin@jrc.com',
+  role: 'admin',
+};
+
 export const AuthProvider = ({ children }) => {
-  const [user, setUser]       = useState(() => {
-    try { return JSON.parse(localStorage.getItem('erp_user')); } catch { return null; }
-  });
-  const [loading, setLoading] = useState(false);
-  const [error, setError]     = useState('');
+  const [user] = useState(DEFAULT_USER);
+  const [loading] = useState(false);
+  const [error] = useState('');
 
-  const login = useCallback(async (username, password) => {
-    setLoading(true);
-    setError('');
-    try {
-      const res = await authAPI.login(username, password);
-      const { token, user: u } = res.data;
-      localStorage.setItem('erp_token', token);
-      localStorage.setItem('erp_user', JSON.stringify(u));
-      setUser(u);
-      return { success: true };
-    } catch (err) {
-      const msg = err.response?.data?.message || 'Login failed. Please try again.';
-      setError(msg);
-      return { success: false, message: msg };
-    } finally {
-      setLoading(false);
-    }
+  const login = useCallback(async () => {
+    return { success: true };
   }, []);
 
-  const logout = useCallback(() => {
-    localStorage.removeItem('erp_token');
-    localStorage.removeItem('erp_user');
-    setUser(null);
-  }, []);
+  const logout = useCallback(() => {}, []);
 
-  const isAuthenticated = !!user;
-  const roleLabel = user ? (ROLE_LABELS[user.role] || user.role) : '';
+  const isAuthenticated = true;
+  const roleLabel = ROLE_LABELS[user.role] || user.role;
 
   const can = useCallback((permission) => {
-    if (!user) return false;
     const { role } = user;
     const perms = {
-      'manage_vendors':         ['admin','purchase_manager'],
-      'create_pr':              ['admin','purchase_manager'],
-      'create_po':              ['admin','purchase_manager'],
-      'update_warehouse':       ['admin','warehouse_manager'],
-      'manage_payments':        ['admin','accounts_manager'],
-      'view_ledger':            ['admin','purchase_manager','accounts_manager'],
-      'manage_vendor_mapping':  ['admin','purchase_manager'],
+      'manage_vendors':        ['admin', 'purchase_manager'],
+      'create_pr':             ['admin', 'purchase_manager'],
+      'create_po':             ['admin', 'purchase_manager'],
+      'update_warehouse':      ['admin', 'warehouse_manager'],
+      'manage_payments':       ['admin', 'accounts_manager'],
+      'view_ledger':           ['admin', 'purchase_manager', 'accounts_manager'],
+      'manage_vendor_mapping': ['admin', 'purchase_manager'],
+      'view_dashboard':        ['admin', 'purchase_manager', 'warehouse_manager', 'accounts_manager'],
+      'view_pr':               ['admin', 'purchase_manager', 'warehouse_manager', 'accounts_manager'],
+      'edit_pr':               ['admin', 'purchase_manager'],
+      'approve_pr':            ['admin', 'purchase_manager'],
+      'view_purchase_orders':  ['admin', 'purchase_manager', 'warehouse_manager', 'accounts_manager'],
+      'edit_po':               ['admin', 'purchase_manager'],
+      'send_po':               ['admin', 'purchase_manager'],
+      'view_products':         ['admin', 'purchase_manager', 'warehouse_manager', 'accounts_manager'],
     };
     return (perms[permission] || []).includes(role);
   }, [user]);

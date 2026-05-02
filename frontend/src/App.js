@@ -4,7 +4,6 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { ERPProvider } from './context/ERPContext';
 import { AuthProvider } from './context/AuthContext';
 import { Layout } from './components/Layout';
-import { Login } from './pages/Login';
 import { Dashboard } from './pages/Dashboard';
 import { Products } from './pages/Products';
 import { Vendors } from './pages/Vendors';
@@ -29,7 +28,6 @@ function App() {
       <ERPProvider>
         <BrowserRouter>
           <Routes>
-            <Route path="/login" element={<Login />} />
             <Route path="/" element={<Layout />}>
               <Route index element={<Navigate to="/dashboard" replace />} />
               <Route path="dashboard" element={<Dashboard />} />

@@ -694,7 +694,7 @@ const initialData = {
       }
     }
   },
-  currentUser: null
+  currentUser: { id: 'user_admin', username: 'admin', password: 'admin123', role: 'admin', name: 'Administrator' }
 };
 
 export const ERPProvider = ({ children }) => {

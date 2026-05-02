@@ -34,15 +34,24 @@ app.get('/api/health', (req, res) => {
   res.json({ ok: true, database: isDbAvailable() ? 'postgresql' : 'unavailable', timestamp: new Date() });
 });
 
-// ── Root info ──────────────────────────────────────────────────────────────────
+// ── Root — redirect browsers to the frontend ───────────────────────────────────
 app.get('/', (req, res) => {
-  res.json({
-    name: 'ProcureSync API',
-    version: '1.0.0',
-    status: 'running',
-    docs: '/api/health',
-  });
+  const accept = req.headers.accept || '';
+  if (accept.includes('text/html')) {
+    return res.send(`<!DOCTYPE html><html><head><meta charset="utf-8">
+<title>ProcureSync API</title>
+<meta http-equiv="refresh" content="0;url=javascript:void(0)">
+</head><body style="font-family:sans-serif;padding:2rem;background:#0f172a;color:#e2e8f0">
+<h2 style="color:#60a5fa">ProcureSync API Server</h2>
+<p>This is the backend API (port 3001). The application runs on <strong>port 5000</strong>.</p>
+<p style="color:#94a3b8">API Status: <span style="color:#4ade80">running</span> &mdash; Health: <a style="color:#60a5fa" href="/api/health">/api/health</a></p>
+</body></html>`);
+  }
+  res.json({ name: 'ProcureSync API', version: '1.0.0', status: 'running', docs: '/api/health' });
 });
+
+// ── Favicon (suppress browser 404) ────────────────────────────────────────────
+app.get('/favicon.ico', (req, res) => res.status(204).end());
 
 // ── 404 ────────────────────────────────────────────────────────────────────────
 app.use((req, res) => res.status(404).json({ success: false, message: `Route not found: ${req.method} ${req.path}` }));

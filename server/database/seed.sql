@@ -3,10 +3,10 @@
 -- Users (passwords are bcrypt hashes of the shown passwords)
 -- admin123, purchase123, warehouse123, accounts123
 INSERT INTO users (username, password_hash, full_name, email, role) VALUES
-  ('admin',     '$2a$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'System Administrator',   'admin@jrc.com',     'admin'),
-  ('purchase',  '$2a$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'Priya Sharma',           'purchase@jrc.com',  'purchase_manager'),
-  ('warehouse', '$2a$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'Rahul Verma',            'warehouse@jrc.com', 'warehouse_manager'),
-  ('accounts',  '$2a$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'Anita Patel',            'accounts@jrc.com',  'accounts_manager')
+  ('admin',     '$2a$10$CaN.VViJhyG4SgNXmbaqgu9VsEUCv/K1rY6CpmBHcD6/EckHJMbTm', 'System Administrator', 'admin@jrc.com',     'admin'),
+  ('purchase',  '$2a$10$./hhvRiIuHQEiR92/LhVj.VrKBAene/AFh.g8piXAdCgiZa06azvG', 'Priya Sharma',         'purchase@jrc.com',  'purchase_manager'),
+  ('warehouse', '$2a$10$2GNTZ.QkUgFtjpJ9mFnAv.46yPblqOQdjKCkDHUjgr66/BEajAgoy', 'Rahul Verma',          'warehouse@jrc.com', 'warehouse_manager'),
+  ('accounts',  '$2a$10$WhA21YRWh6gNOizEVC.e8u2T1qgTB.9vv9IB7lxAH2NpCfIRId.4S', 'Anita Patel',          'accounts@jrc.com',  'accounts_manager')
 ON CONFLICT (username) DO NOTHING;
 
 -- Vendors

@@ -4,12 +4,15 @@ let pool = null;
 let dbAvailable = false;
 
 const createPool = () => {
+  const connStr = process.env.DATABASE_URL;
+  if (!connStr) return null;
   try {
     const p = new Pool({
-      connectionString: process.env.DATABASE_URL || 'postgresql://postgres:postgres@localhost:5432/erp_purchase',
-      connectionTimeoutMillis: 3000,
+      connectionString: connStr,
+      connectionTimeoutMillis: 5000,
       idleTimeoutMillis: 30000,
       max: 10,
+      ssl: connStr.includes('localhost') ? false : { rejectUnauthorized: false },
     });
     p.on('error', () => {});
     return p;
@@ -20,14 +23,17 @@ const createPool = () => {
 
 const initDb = async () => {
   pool = createPool();
-  if (!pool) return false;
+  if (!pool) {
+    console.warn('⚠️  DATABASE_URL not set — running with in-memory store');
+    return false;
+  }
   try {
     await pool.query('SELECT 1');
     dbAvailable = true;
     console.log('✅ PostgreSQL connected');
     return true;
   } catch (e) {
-    console.warn('⚠️  PostgreSQL unavailable — running with in-memory store');
+    console.warn('⚠️  PostgreSQL unavailable — running with in-memory store:', e.message);
     dbAvailable = false;
     return false;
   }

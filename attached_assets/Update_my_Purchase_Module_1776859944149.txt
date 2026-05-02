@@ -1,0 +1,74 @@
+Update my Purchase Module with the following new features and enhancements:
+
+1. Payment Terms Integration (From PR to PO)
+Add Payment Terms section during PR (Purchase Request) creation.
+Payment Terms entered in PR should:
+Automatically flow into PO (Purchase Order) when created
+Be non-redundant (avoid re-entering in PO unless editing is needed)
+Payment Terms Fields:
+Payment Type (Advance / Full Payment / Milestone / Credit Days)
+Other Charges (Transport, Installation, etc.)
+Notes / Conditions (free text)
+
+Behavior:
+Payment Terms should be:
+Visible in PR → PO → Tracker → All teams
+Editable only with proper control (before final send)
+Send PO Flow:
+When clicking “Send PO”, ensure Payment Terms are passed to:
+Vendor
+Accounts
+Warehouse
+Display Payment Terms wherever PO is visible
+2. Dashboard Update (Live Tracking)
+Implement real-time dashboard tracking
+Include:
+Total PO count
+Status-wise breakdown:
+Pending
+In Progress
+Completed
+Live updates for:
+Vendor Status
+Warehouse Status
+Payment Status
+UI:
+Dynamic cards / charts
+Auto-refresh without reload
+Clean management-level visibility
+3. Vendor Ledger
+Create a Vendor Ledger module
+Features:
+Track all vendor transactions:
+PO Amount
+Payments (Advance, Split Payments)
+Balance Amount
+Show:
+Date-wise entries
+PO reference
+Debit / Credit format
+Summary:
+Total Purchase
+Total Paid
+Outstanding Balance
+4. PO Reports
+Add PO Reports module
+Filters:
+Date range
+Vendor
+Status
+Fields:
+PO Number
+Vendor Name
+Total Amount
+Payment Status
+Vendor Status
+Warehouse Status
+Export:
+PDF
+Excel (if possible)
+5. General Requirements
+Maintain existing UI consistency
+Ensure all modules are interconnected
+Real-time data reflection across system
+Proper validation and structured display for management use

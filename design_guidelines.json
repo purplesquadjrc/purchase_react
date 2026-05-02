@@ -1,0 +1,103 @@
+{
+  "project_context": {
+    "domain": "ERP / B2B SaaS",
+    "module": "Purchase, Inventory & Accounts Lifecycle Dashboard",
+    "theme": "Light",
+    "archetype": "4 (Swiss & High-Contrast)",
+    "vibe": "Objective, rigid, functional, high-density control room."
+  },
+  "typography": {
+    "headings": {
+      "font_family": "Chivo, sans-serif",
+      "weights": ["400", "700", "900"],
+      "usage_rules": "Use tracking-tight for all headings. No generic sans-serif for main titles."
+    },
+    "body": {
+      "font_family": "IBM Plex Sans, sans-serif",
+      "weights": ["400", "500", "600"],
+      "usage_rules": "Optimal legibility for dense data tables. Right-align numeric columns."
+    },
+    "scales": {
+      "h1": "text-3xl sm:text-4xl font-bold tracking-tight text-slate-900",
+      "h2": "text-xl sm:text-2xl font-semibold tracking-tight text-slate-800",
+      "h3": "text-lg font-medium text-slate-800",
+      "body": "text-sm text-slate-600",
+      "small_label": "text-xs font-semibold uppercase tracking-[0.2em] text-slate-500"
+    }
+  },
+  "colors": {
+    "background": "#FFFFFF",
+    "surface": {
+      "primary": "#FFFFFF",
+      "secondary": "#F9FAFB",
+      "tertiary": "#F3F4F6"
+    },
+    "border": {
+      "default": "#E5E7EB",
+      "focus": "#002FA7"
+    },
+    "primary": {
+      "DEFAULT": "#002FA7",
+      "hover": "#00227A",
+      "foreground": "#FFFFFF"
+    },
+    "text": {
+      "primary": "#0F172A",
+      "secondary": "#475569",
+      "muted": "#94A3B8"
+    },
+    "accents": {
+      "signal_red": "#EF4444",
+      "warning_yellow": "#F59E0B",
+      "success_green": "#10B981"
+    },
+    "rules": "Color is Function Only. 95% of the UI should be monochrome. Use the International Klein Blue (#002FA7) strictly for primary actions. Use Signal Red and Success Green for status badges."
+  },
+  "layout_and_spacing": {
+    "strategy": "The Control Room Grid (Mode B)",
+    "spacing_scale": "Dense. Use p-4, p-6 for containers. Grid gaps should be gap-4 or gap-6.",
+    "page_structure": "Persistent left sidebar (w-64) + Top header (h-16) + Main content area (flex-1).",
+    "cards": "Cardless or flat cards with 1px solid border (#E5E7EB). NO soft drop shadows. Radius: rounded-sm or rounded-md (max 6px).",
+    "tables": "Crucial for ERP. Use sticky headers, right-aligned numeric data, zebra striping (bg-slate-50 for even rows), and dense padding (py-2 px-3)."
+  },
+  "components_strategy": {
+    "buttons": "Square or slightly rounded (rounded-sm). High contrast. Primary buttons: bg-[#002FA7] text-white hover:bg-[#00227A].",
+    "inputs": "Shadcn inputs. 1px border. focus:ring-2 focus:ring-[#002FA7]/20 focus:border-[#002FA7].",
+    "badges": "Flat colors. Draft: bg-slate-100 text-slate-700. Sent: bg-blue-100 text-blue-700. Partially Received: bg-yellow-100 text-yellow-800. Completed: bg-green-100 text-green-800.",
+    "modals_dialogs": "Solid backgrounds. No glassmorphism. Sharp edges.",
+    "icons": "Use @phosphor-icons/react. Dense, technical, consistent stroke width."
+  },
+  "media": {
+    "image_urls": [
+      {
+        "category": "user_avatar",
+        "url": "https://images.unsplash.com/photo-1544723495-432537d12f6c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzN8MHwxfHNlYXJjaHwxfHxjb3Jwb3JhdGUlMjBhdmF0YXJ8ZW58MHx8fHwxNzc1NzM0OTAyfDA&ixlib=rb-4.1.0&q=85",
+        "description": "Professional user avatar for top right header profile."
+      },
+      {
+        "category": "empty_state",
+        "url": "https://images.unsplash.com/photo-1573376671258-62ee7b68c853?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxNzV8MHwxfHNlYXJjaHwyfHxlbXB0eSUyMHdhcmVob3VzZSUyMGJveHxlbnwwfHx8fDE3NzU3MzQ5MDJ8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Cardboard box image for empty tables, zero pending GRNs or empty PO lists."
+      }
+    ],
+    "rules": "Never use generic placeholders. Only use these exact URLs."
+  },
+  "testing_attributes": {
+    "rule": "All interactive and key informational elements MUST include a data-testid attribute.",
+    "convention": "kebab-case, role-based. e.g., data-testid='generate-po-button', data-testid='purchase-request-form'."
+  },
+  "instructions_to_main_agent": [
+    "INSTALLATION: Add @phosphor-icons/react for icons.",
+    "ARCHITECTURE: Create a Dashboard layout with a fixed sidebar for modules: Dashboard, Products, Vendors, Vendor Mapping, Purchase Request, POs, GRN, Accounts.",
+    "PRODUCT & VENDOR MODULES: Implement standard CRUD tables. Product requires Brand, Model Number, HSN Code, GST%.",
+    "VENDOR MAPPING: A dedicated view to link a Vendor to a Product via 'Model Number', storing Price and Lead Time.",
+    "PURCHASE WORKFLOW (CRITICAL): Create a 'Purchase Request' screen. User selects a Product -> system auto-fetches its Brand/Model and shows available Vendors with their mapped Price/Lead Time. User enters Quantity and Shipping Location, adds to a temporary grid. Clicking 'Generate PO' groups these grid items by (Vendor + Shipping Location) and creates distinct Purchase Orders.",
+    "PO LIFECYCLE: POs have statuses: Draft -> Generated -> Sent -> Partially Received -> Completed -> Closed. Allow viewing PO details.",
+    "GRN MODULE (Warehouse): Lists 'Sent' or 'Partially Received' POs. User clicks to 'Receive Goods', inputs actual received quantities. If received < ordered, status updates to Partially Received. If received == ordered, status -> Completed.",
+    "ACCOUNTS MODULE (Invoice & Payment): Lists GRNs. User enters Invoice Details. Perform 3-way matching: visually compare PO (ordered qty/rate) vs GRN (received qty) vs Invoice (billed qty/rate). Allow marking as 'Paid'.",
+    "DASHBOARD: Build a dense landing view using 'Control Room Grid'. Include KPI cards (Pending POs, Pending GRNs, Unpaid Invoices, Total Value) and a Shadcn Bar Chart for monthly spend.",
+    "DATA TABLES: Ensure all tables handle dense data elegantly. Use right-alignment for numerical columns (qty, price).",
+    "STATE MANAGEMENT: Since this is a complex UI, mock the backend flow robustly. Ensure the data passes correctly between PO -> GRN -> Invoice stages.",
+    "ACCESSIBILITY & TESTING: Apply data-testid to every button, input, and table row."
+  ]
+}

@@ -1,0 +1,65 @@
+Update my Purchase Module with the following functional, UI, and bug-fix enhancements:
+
+1. Fix: View PO Button Not Working in "purchase tracker"
+Resolve the issue where the “View PO” button is not functioning.
+Ensure:
+It correctly opens the Purchase Order details page/modal.
+Proper routing or data binding is implemented.
+The correct PO data is fetched and displayed.
+2. Dynamic Split Payment System (Major Enhancement)
+The “Split Payment” option should NOT be static.
+It must behave fully dynamically based on remaining balance.
+Required Behavior:
+Initially show:
+Total Amount
+One input field (Advance or first entry)
+As the user enters an amount:
+Automatically calculate remaining balance
+Show next slot ONLY if balance is pending
+“+ Add Split” Feature:
+Add a “+” button to dynamically create new split rows.
+Each click should:
+Add a new payment slot (Slot 1, Slot 2, Slot 3, etc.)
+Allow amount + due date input
+Auto Calculation Logic:
+After each entry:
+Remaining balance should be auto-calculated
+Next slot should auto-fill OR suggest remaining amount
+Example Flow:
+Total = 92,040
+Advance = 10,000
+→ Remaining = 82,040
+User clicks “+” → Slot 1 appears
+Slot 1 = 50,000
+→ Remaining = 32,040
+User clicks “+” → Slot 2 appears
+→ Auto-fill = 32,040
+3. Balance Validation Indicator
+Show real-time status:
+✅ Amount Balanced (when total split = total PO amount)
+❌ Amount Not Balanced (if mismatch exists)
+If fully balanced:
+Disable adding more splits
+Optionally lock inputs (or give confirmation)
+Prevent:
+Over allocation
+Negative balance
+4. Smart UI Behavior
+Hide unnecessary slots if not used
+Show clean progressive input flow (not all slots at once)
+Maintain same UI design style as current modal
+5. Vendor Acknowledge Status Changes
+Remove "Approved By"
+Rename "Acknowledge Status" → "Status"
+Add new status: "Acknowledged"
+6. Purchase Tracker Improvements
+Add Search Button
+Enable search by:
+PO Number
+Vendor
+Other relevant fields
+7. General Requirements
+Ensure smooth integration with existing workflow
+Real-time calculations (no page refresh)
+Proper validation + user feedback
+Maintain UI consistency with current design

@@ -1,0 +1,46 @@
+Update my Purchase Module with the following functional and UI enhancements:
+
+1. Send to Accounts Team Enhancements
+Display the Total Payment Amount for the selected Purchase Order (PO).
+Enable a "Split Payment" option.
+The split should be dynamic based on category selection, similar to the logic used in Payment Status in Purchase Tracker.
+Split Categories:
+Advance
+Slot 1
+Slot 2
+Dynamic Calculation Logic:
+When the user enters an amount in Advance, the system should:
+Automatically calculate and populate the remaining balance into the next slot.
+Example:
+Total Amount = 52,000
+Advance = 5,000
+Slot 1 auto-fill = 47,000
+If the user modifies Slot 1, the system should:
+Recalculate the remaining balance
+Automatically update Slot 2
+Example:
+Total Amount = 52,000
+Advance = 5,000
+Slot 1 = 30,000
+Slot 2 auto-fill = 17,000
+Balance Validation:
+The system should continuously validate total allocation.
+Display a clear indicator:
+✅ “Amount Balanced” when total split = Total PO amount
+❌ “Amount Not Balanced” when there is mismatch
+Prevent over-allocation beyond total amount.
+Provide real-time updates as values change.
+2. Vendor Acknowledge Status Changes
+Remove the field "Approved By"
+Rename "Acknowledge Status" → "Status"
+Add a new status value: "Acknowledged"
+3. Purchase Tracker Improvement
+Add a Search Button
+Enable search functionality for:
+PO Number
+Vendor Name
+Other relevant fields
+4. General Requirements
+Maintain consistency with existing UI/UX
+Ensure seamless integration with current workflows
+Apply proper validation and user-friendly feedback
